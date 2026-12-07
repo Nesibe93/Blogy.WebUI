@@ -50,6 +50,12 @@ builder.Services.AddIdentity<AppUser, AppRole>().AddEntityFrameworkStores<BlogyC
 //});
 
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+	options.LoginPath = "/Login/Index";
+	options.AccessDeniedPath = "/Login/Index";
+});
+
 builder.Services.AddLocalization(opt =>
 {
     opt.ResourcesPath = "Resources";
@@ -57,14 +63,14 @@ builder.Services.AddLocalization(opt =>
 builder.Services.AddMvc().AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix).AddDataAnnotationsLocalization();
 
 //Proje Seviyesinde Authorize
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(x =>
-    {
-        x.LoginPath = "/Login/Index"; // Giriş yapma sayfası
-        x.AccessDeniedPath = "/Login/Index"; // Yetkisiz erişim sayfası
-        x.Cookie.HttpOnly = true;
-        // x.ExpireTimeSpan = TimeSpan.FromMinutes(10);
-    });
+//builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+//    .AddCookie(x =>
+//    {
+//        x.LoginPath = "/Login/Index"; // Giriş yapma sayfası
+//        x.AccessDeniedPath = "/Login/Index"; // Yetkisiz erişim sayfası
+//        x.Cookie.HttpOnly = true;
+//        // x.ExpireTimeSpan = TimeSpan.FromMinutes(10);
+//    });
 
 
 
@@ -101,9 +107,7 @@ var supportedCultures = new[] { "en", "de", "fr", "gr", "tr", "es" };
 var localizationOptions = new RequestLocalizationOptions().SetDefaultCulture(supportedCultures[4]).AddSupportedCultures(supportedCultures).AddSupportedUICultures(supportedCultures);
 app.UseRequestLocalization(localizationOptions);
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+
 
 app.UseEndpoints(endpoints =>
 {
@@ -112,6 +116,8 @@ app.UseEndpoints(endpoints =>
       pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
     );
 });
-
+app.MapControllerRoute(
+	name: "default",
+	pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

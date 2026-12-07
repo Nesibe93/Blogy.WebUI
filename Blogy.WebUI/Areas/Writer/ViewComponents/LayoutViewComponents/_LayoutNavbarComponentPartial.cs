@@ -15,7 +15,7 @@ namespace Blogy.WebUI.Areas.Writer.ViewComponents.LayoutViewComponents
 
         public async Task<IViewComponentResult> InvokeAsync(int id)
         {
-            var values = await _userManager.FindByNameAsync(User.Identity.Name);
+            var values = await _userManager.FindByNameAsync(User.Identity?.Name);
             ViewBag.p = values.ImageUrl;
             ViewBag.n = values.Name + " " + values.Surname;
             return View();

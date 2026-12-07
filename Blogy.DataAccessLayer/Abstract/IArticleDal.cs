@@ -9,6 +9,7 @@ namespace Blogy.DataAccessLayer.Abstract
 {
     public interface IArticleDal : IGenericDal<Article>
     {
+        // Makaleyi yazarıyla beraber getirmek için yazılan metod
         List<Article> GetArticleWithWriter();
         Writer GetWriterInfoByArticleWriter(int id);
         List<Article> GetArticlesByWriter(int id);

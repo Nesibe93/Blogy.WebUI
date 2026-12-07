@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc;
 namespace Blogy.WebUI.Controllers
 {
 	//[AllowAnonymous]
-	[Authorize]
 	public class BlogController : Controller
 	{
 		private readonly UserManager<AppUser> _userManager;
@@ -41,6 +40,10 @@ namespace Blogy.WebUI.Controllers
 
 		public IActionResult BlogDetail(int id)
 		{
+			if (id == 0)
+			{
+				return RedirectToAction("BlogList");
+			}
 			ViewBag.i = id;
 			return View();
 		}

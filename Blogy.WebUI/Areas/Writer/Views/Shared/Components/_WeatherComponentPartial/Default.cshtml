@@ -1,18 +1,22 @@
-﻿@model Blogy.WebUI.Areas.Writer.Models.WeatherViewModel
+﻿@*_WeatherComponentPartial'ın Default'ı*@
+
+@model Blogy.WebUI.Areas.Writer.Models.WeatherViewModel
 
 <div class="col-xl-8 grid-margin stretch-card">
     <div class="card card-calender">
         <div class="card-body">
             <div class="row pt-4">
                 <div class="col-sm-6">
-                    <h3 class="text-white">@Model.current.last_updated.Split(" ")[0]</h3>
+                   @* <h3 class="text-white">@Model.current.last_updated.Split(" ")[0]</h3>*@
+                    <h3 class="text-white">@DateTime.Parse(Model.current.last_updated, System.Globalization.CultureInfo.InvariantCulture).ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("tr-TR"))</h3>
                     <h5 class="text-white m-0"><img src="~/breeze-free-bootstrap-admin-template-master/icons8-humidity-20.png" /> Nem: @Model.current.humidity</h5>
                     <h5 class="text-white m-0"><img src="~/breeze-free-bootstrap-admin-template-master/icons8-wind-20.png" /> Rüzgar: @Model.current.wind_mph</h5>
                 </div>
                 <div class="col-sm-6 text-sm-right pt-3 pt-sm-0">
                     <p class="text-white m-0">@Model.current.condition.text<img src="@Model.current.condition.icon" /></p>
                     <h4 class="text-white">@Model.location.name</h4>
-                    <h3 class="text-white m-0">@Model.current.temp_c °C</h3>
+                    @* <h3 class="text-white m-0">@Model.current.temp_c °C</h3>*@
+                    <h3 class="text-white m-0">@Math.Round(Model.current.temp_c) °C</h3>
                 </div>
             </div>
             <div class="row mt-5">

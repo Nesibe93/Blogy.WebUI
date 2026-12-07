@@ -20,7 +20,7 @@ namespace Blogy.WebUI.Areas.Writer.ViewComponents.LayoutViewComponents
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            var values = await _userManager.FindByNameAsync(User.Identity.Name);
+            var values = await _userManager.FindByNameAsync(User.Identity?.Name);
             ViewBag.p = values.ImageUrl;
             ViewBag.n = values.Name + " " + values.Surname;
             ViewBag.b = _articleService.TGetArticlesByWriterAndCategory(values.Id).Count();

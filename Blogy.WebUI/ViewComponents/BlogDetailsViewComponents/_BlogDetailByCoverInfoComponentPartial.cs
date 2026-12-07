@@ -15,6 +15,10 @@ namespace Blogy.WebUI.ViewComponents.BlogDetailsViewComponents
 		public IViewComponentResult Invoke(int id)
         {
             var values = _articleService.TGetById(id);
+            if (values == null)
+            {
+                return Content("Makale Bulunamadı");
+            }
             return View(values);
         }
     }

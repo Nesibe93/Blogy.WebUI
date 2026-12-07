@@ -7,7 +7,7 @@
 <body>
     @await Component.InvokeAsync("_BlogListNavbarComponentPartial")
 
-    @await Component.InvokeAsync("_BlogDetailByCoverInfoComponentPartial",new {id=ViewBag.i})
+    @await Component.InvokeAsync("_BlogDetailByCoverInfoComponentPartial",new {id=(int)ViewBag.i})
 
     <section class="section">
         <div class="container">

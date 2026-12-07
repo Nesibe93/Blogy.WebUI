@@ -54,7 +54,7 @@ namespace Blogy.WebUI.Areas.Writer.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateBlog(Article article)
         {
-            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            var user = await _userManager.FindByNameAsync(User.Identity?.Name);
             article.AppUserId = user.Id;
             article.WriterId = 3;
             article.CreatedDate = DateTime.Now;

@@ -10,6 +10,7 @@ using System.Data;
 namespace Blogy.WebUI.Areas.Admin.Controllers
 {
 	[Area("Admin")]
+	[AllowAnonymous]
 	//[Authorize(Roles = "Admin")]
 	//[Route("Admin/AdminRole")]
 	public class AdminRoleController : Controller
@@ -37,16 +38,40 @@ namespace Blogy.WebUI.Areas.Admin.Controllers
 		[HttpPost]
 		public async Task<IActionResult> CreateRole(CreateRoleViewModel createRoleViewModel)
 		{
-			AppRole appRole = new AppRole()
+			//AppRole appRole = new AppRole()
+			//{
+			//	Name = createRoleViewModel.RoleName
+			//};
+			//var result = await _roleManager.CreateAsync(appRole);
+			//if (result.Succeeded)
+			//{
+			//	return RedirectToAction("RoleList");
+			//}
+			//return View();
+
+			if (ModelState.IsValid)
 			{
-				Name = createRoleViewModel.RoleName
-			};
-			var result = await _roleManager.CreateAsync(appRole);
-			if (result.Succeeded)
-			{
-				return RedirectToAction("RoleList");
+				AppRole appRole = new AppRole()
+				{
+					Name = createRoleViewModel.RoleName
+				};
+				var result = await _roleManager.CreateAsync(appRole);
+				if (result.Succeeded)
+				{
+					return RedirectToAction("RoleList");
+				}
+				else
+				{
+					// İşlem başarısız olduğunda, hataları ModelState'e ekleyin
+					foreach (var error in result.Errors)
+					{
+						ModelState.AddModelError("", error.Description);
+					}
+				}
 			}
-			return View();
+			// ModelState hatalarını veya başka bir validasyon hatasını içeriyorsa, 
+			// formu ve hataları kullanıcıya geri göster.
+			return View(createRoleViewModel);
 		}
 
 		public async Task<IActionResult> DeleteRole(int id)
@@ -103,3 +128,4 @@ namespace Blogy.WebUI.Areas.Admin.Controllers
 		}
 	}
 }
+	

@@ -15,5 +15,21 @@ namespace Blogy.DataAccessLayer.EntityFramework
 		public EFWriterDal(BlogyContext context) : base(context)
 		{
 		}
-	}
+        BlogyContext context = new BlogyContext();
+        public void ChangeToFalseByWriter(int id)
+        {
+            var values = context.Writers.Find(id);
+            values.Status = false;
+            context.Update(values);
+            context.SaveChanges();
+        }
+
+        public void ChangeToTrueByWriter(int id)
+        {
+            var values = context.Writers.Find(id);
+            values.Status = true;
+            context.Update(values);
+            context.SaveChanges();
+        }
+    }
 }

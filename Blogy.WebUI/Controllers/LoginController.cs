@@ -24,8 +24,6 @@ namespace Blogy.WebUI.Controllers
         [HttpPost]
         public async Task<IActionResult> Index(UserSignInViewModel model)
         {
-            maleef:( istersen projeyi bana gönderebilirsen kendi pc'imde bakıyım çok teşekkür ederim göndereyim vaktini daha fazla almak istemem. çözerim hemen. githubda var mı link atabilrsen
-                olur atayım')
             if (model.Username != null && model.Password != null) 
             {
                 var result = await _signInManager.PasswordSignInAsync(model.Username, model.Password, false, true);

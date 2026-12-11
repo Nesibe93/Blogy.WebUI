@@ -20,12 +20,12 @@ namespace Blogy.BusinessLayer.Concrete
 
         public void TDelete(int id)
         {
-            throw new NotImplementedException();
+            _commentDal.Delete(id);
         }
 
         public Comment TGetById(int id)
         {
-            throw new NotImplementedException();
+            return _commentDal.GetById(id);
         }
 
         public List<Comment> TGetCommentsByArticleId(int id)
@@ -35,17 +35,17 @@ namespace Blogy.BusinessLayer.Concrete
 
         public List<Comment> TGetListAll()
         {
-            throw new NotImplementedException();
+            return _commentDal.GetListAll();
         }
 
         public void TInsert(Comment entity)
         {
-            throw new NotImplementedException();
+            _commentDal.Insert(entity);
         }
 
         public void TUpdate(Comment entity)
         {
-            throw new NotImplementedException();
+            _commentDal.Update(entity);
         }
     }
 }

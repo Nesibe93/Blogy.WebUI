@@ -7,9 +7,11 @@
                 <div class="post-entry text-center">
                     <h1 class="mb-4">@Model.Title</h1>
                     <div class="post-meta align-items-center text-center">
-                        <figure class="author-figure mb-0 me-3 d-inline-block"><img src="/blogy-1.0.0/images/person_1.jpg" alt="Image" class="img-fluid"></figure>
-                        <span class="d-inline-block mt-1">By Nesibe</span>
-                        <span>&nbsp;-&nbsp; Nisan 14, 2024</span>
+                        <figure class="author-figure mb-0 me-3 d-inline-block">
+                            <img src="@(Model.AppUser?.ImageUrl ?? "/blogy-1.0.0/images/person_1.jpg")" alt="Image" class="img-fluid">
+                        </figure>
+                        <span class="d-inline-block mt-1">By @Model.AppUser?.Name @Model.AppUser?.Surname</span>
+                        <span>&nbsp;-&nbsp; @Model.CreatedDate.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("tr-TR"))</span>
                     </div>
                 </div>
             </div>

@@ -15,6 +15,7 @@ namespace Blogy.WebUI.ViewComponents.BlogDetailsViewComponents
         public IViewComponentResult Invoke(int id)
         {
             var values = _commentService.TGetCommentsByArticleId(id);
+            ViewBag.ArticleId = id;
             return View(values);
         }
     }

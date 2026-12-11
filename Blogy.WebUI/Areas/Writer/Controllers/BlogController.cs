@@ -12,12 +12,14 @@ namespace Blogy.WebUI.Areas.Writer.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly IArticleService _articleService;
         private readonly ICategoryService _categoryService;
+        private readonly ICommentService _commentService;
 
-        public BlogController(UserManager<AppUser> userManager, IArticleService articleService, ICategoryService categoryService)
+        public BlogController(UserManager<AppUser> userManager, IArticleService articleService, ICategoryService categoryService, ICommentService commentService )
         {
             _userManager = userManager;
             _articleService = articleService;
             _categoryService = categoryService;
+            _commentService = commentService;
         }
 
         public async Task<IActionResult> MyBlogList()
@@ -66,5 +68,78 @@ namespace Blogy.WebUI.Areas.Writer.Controllers
             _articleService.TDelete(id);
             return RedirectToAction("MyBloglist");
         }
+
+        //Güncelleme işlemleri
+        [HttpGet]
+        public async Task<IActionResult> UpdateBlog(int id) 
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            var article = _articleService.TGetById(id);
+
+            //Başka yazarın bloğunu güncelleyemesin
+            if (article == null || article.AppUserId != user.Id)
+            return RedirectToAction("MyBlogList");
+
+            LoadCategories(article.CategoryId);
+            return View(article);
+
+            
+        }
+        [HttpPost]
+        public async Task<IActionResult> UpdateBlog(Article model)
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            var article = _articleService.TGetById(model.ArticleId);
+
+            if (article == null || article.AppUserId != user.Id)
+                return RedirectToAction("MyBlogList");
+
+            article.Title = model.Title;
+            article.CategoryId = model.CategoryId;
+            article.CoverImageUrl = model.CoverImageUrl;
+            article.Description = model.Description;
+            
+            
+            _articleService.TUpdate(article);
+            return RedirectToAction("MyBlogList");
+        }
+        private void LoadCategories(int? selectedId = null)
+        {
+            ViewBag.v = _categoryService.TGetListAll()
+                .Select (x => new SelectListItem
+                {
+                    Text = x.CategoryName,
+                    Value = x.CategoryId.ToString(),
+                    Selected = x.CategoryId == selectedId
+                }).ToList();
+                
+        }
+
+        public async Task<IActionResult> BlogComments(int id)
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity?.Name);
+            var article = _articleService.TGetById(id);
+
+            if (article == null || article.AppUserId != user.Id)
+                return RedirectToAction("MyBlogList");
+
+            var comments = _commentService.TGetListAll()
+                .Where(x => x.ArticleId == id)
+                .OrderByDescending(x => x.CommentDate)
+                .ToList();
+            ViewBag.Title = article.Title;
+            ViewBag.ArticleId = id;
+
+            return View(comments);
+        }
+
+        [HttpPost]
+        public IActionResult AddComment(Comment comment)
+        {
+            comment.CommentDate = DateTime.Now;
+            comment.Status = true;
+            _commentService.TInsert(comment);
+            return Redirect(Request.Headers["Referer"].ToString());
+        }   
     }
 }

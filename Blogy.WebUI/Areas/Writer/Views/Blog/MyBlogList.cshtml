@@ -44,8 +44,12 @@
                                         <td>@item.CreatedDate</td>
                                         <td>@item.CategoryId</td>
                                         <td><a href="/Writer/Blog/DeleteBlog/@item.ArticleId" class="btn btn-danger">Sil</a></td>
-                                        <td><a href="#" class="btn btn-success">Güncelle</a></td>
-                                        <td><a href="#" class="btn btn-warning">Yorumlar</a></td>
+                                        <td>
+                                            <a asp-action="UpdateBlog" asp-route-id="@item.ArticleId" class="btn btn-info">Güncelle</a>
+                                        </td>
+                                        <td>
+                                            <a asp-action="BlogComments" asp-route-id="@item.ArticleId" class="btn btn-warning">Yorumlar</a>
+                                        </td>
                                     </tr>
                                 }
                             </tbody>

@@ -1,0 +1,44 @@
+﻿@model List<Blogy.EntityLayer.Concrete.Comment>
+@{
+    ViewData["Title"] = "BlogComments";
+    Layout = "~/Areas/Writer/Views/WriterLayout/Index.cshtml";
+}
+
+<div class="content-wrapper">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">"@ViewBag.Title" Bloğuna Ait Yorumlar</h4>
+
+            @if (!Model.Any())
+            {
+                <p>Bu bloğa henüz yorum yapılmamış.</p>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ad Soyad</th>
+                            <th>Yorum</th>
+                            <th>Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.CommentId</td>
+                                <td>@item.NameSurname</td>
+                                <td>@item.Content</td>
+                                <td>@item.CommentDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            <a asp-action="MyBlogList" class="btn btn-secondary">Blog Listesine Dön</a>
+        </div>
+    </div>
+</div>

@@ -41,7 +41,7 @@ namespace Blogy.DataAccessLayer.EntityFramework
 
         public List<Article> GetArticleWithWriter()
 		{
-			var values = context.Articles.Include(x => x.Writer).ToList();
+			var values = context.Articles.Include(x => x.Writer).Include(x=>x.AppUser).ToList();
 			return values;
 		}
 		public Writer GetWriterInfoByArticleWriter(int id)
